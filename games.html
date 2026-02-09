@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Truth or Dare 😈</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#3b1f1f,#6f4e37,#8b0000);
+color:white;
+overflow:hidden;
+}
+
+h1{
+font-size:26px;
+font-weight:900;
+margin-bottom:10px;
+background:linear-gradient(90deg,#fff,#ffd1d1,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+margin-bottom:20px;
+text-align:center;
+opacity:0.8;
+}
+
+.grid{
+display:flex;
+gap:25px;
+transition:0.5s;
+}
+
+.box{
+width:110px;
+height:110px;
+background:rgba(255,255,255,0.1);
+border:2px solid rgba(255,255,255,0.3);
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.box:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px white;
+}
+
+.result{
+margin-top:25px;
+font-weight:bold;
+min-height:40px;
+text-align:center;
+max-width:320px;
+white-space:pre-line;
+}
+
+button{
+margin-top:15px;
+padding:8px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#6f4e37;
+font-weight:bold;
+cursor:pointer;
+display:none;
+}
+
+footer{
+position:absolute;
+bottom:10px;
+font-size:12px;
+opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>game jahanam versi famel</h1>
+<div class="subtitle">
+Ingat posisi ⭐ baik-baik...<br>
+Setelah ditutup, kotaknya bakal diacak 😏
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="result" id="result"></div>
+<button onclick="startGame()" id="restart">Main Lagi</button>
+
+<footer>© 2026 FAMELLL</footer>
+
+<script>
+let boxesData=[];
+let canClick=false;
+
+const challenges=[
+"Truth 😏: Pernah nggak kamu salting gara-gara seseorang, dan orang itu siapa?",
+"Dare 🔥: WAJIB PAP MUKA 3 FOTO HAHA.",
+"Truth 👀: pernahkah kamu keinget masa lalu kamu?",
+"Dare 💌: bikin sg dengan jj berutalll",
+"Truth 😈: Pernah baper sama orang ga? dan orang itu siapa"
+];
+
+function startGame(){
+document.getElementById("result").innerText="";
+document.getElementById("restart").style.display="none";
+canClick=false;
+
+boxesData=["💣","💣","⭐"].sort(()=>Math.random()-0.5);
+
+renderBoxes(true);
+
+setTimeout(()=>{
+closeBoxes();
+},3000);
+}
+
+function renderBoxes(showSymbol){
+const grid=document.getElementById("grid");
+grid.innerHTML="";
+
+boxesData.forEach(symbol=>{
+let box=document.createElement("div");
+box.classList.add("box");
+box.innerText= showSymbol ? symbol : "❓";
+
+box.onclick=function(){
+if(!canClick) return;
+
+box.innerText=symbol;
+
+if(symbol==="⭐"){
+document.getElementById("result").innerText=
+"🎉 Selamat! Kamu berhasil bebas dari Truth or Dare 😎✨";
+}else{
+let randomChallenge=challenges[Math.floor(Math.random()*challenges.length)];
+document.getElementById("result").innerText=
+"💣 YAHH KASIANN KENAA!\n\n"+randomChallenge;
+}
+
+canClick=false;
+document.getElementById("restart").style.display="inline-block";
+};
+
+grid.appendChild(box);
+});
+}
+
+function closeBoxes(){
+renderBoxes(false);
+shuffleAnimation();
+}
+
+function shuffleAnimation(){
+let shuffleCount=10;
+let interval=setInterval(()=>{
+boxesData.sort(()=>Math.random()-0.5);
+renderBoxes(false);
+shuffleCount--;
+
+if(shuffleCount<=0){
+clearInterval(interval);
+canClick=true;
+}
+},300);
+}
+
+startGame();
+</script>
+
+</body>
+</html>
